@@ -14,3 +14,6 @@ media/
 # Superseded or backup files
 docs/CitizenConnect_Presentation.pptx
 migration/data_original_backup.json
+
+# Project documents (kept local, not published)
+docs/
