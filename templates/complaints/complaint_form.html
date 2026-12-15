@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Submit a complaint{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{% url 'complaints:citizen_dashboard' %}">Dashboard</a></li><li class="breadcrumb-item active">New complaint</li></ol></nav>
+    <h1>Submit a complaint</h1>
+    <p class="lead">Tell us what is wrong and where. You will receive a reference number immediately.</p>
+  </div>
+  <div class="row g-4">
+    <div class="col-lg-8">
+      <div class="card"><div class="card-body p-4">
+        <form method="post" novalidate>{% csrf_token %}
+          {% include "partials/form_errors.html" %}
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.title.id_for_label }}">Title <span class="text-danger">*</span></label>
+            {{ form.title }}
+            <div class="d-flex justify-content-between"><div class="form-text">A short summary of the problem.</div><div class="form-text" id="title-count"></div></div>
+            {% for e in form.title.errors %}<div class="invalid-feedback d-block">{{ e }}</div>{% endfor %}
+          </div>
+          <div class="row">
+            <div class="col-md-5">{% include "partials/form_field.html" with field=form.category %}</div>
+            <div class="col-md-7">{% include "partials/form_field.html" with field=form.location %}</div>
+          </div>
+          {% include "partials/form_field.html" with field=form.description %}
+          <div class="d-flex flex-wrap gap-2 mt-2">
+            <button class="btn btn-primary" type="submit" data-loading-text="Submitting..."><i class="bi bi-send me-1"></i>Submit complaint</button>
+            <a class="btn btn-light" href="{% url 'complaints:citizen_dashboard' %}">Cancel</a>
+          </div>
+        </form>
+      </div></div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card"><div class="card-header"><i class="bi bi-lightbulb me-2"></i>Tips for a good report</div>
+        <div class="card-body small">
+          <ul class="ps-3 mb-0 text-muted">
+            <li class="mb-2">Choose the category that best matches the problem.</li>
+            <li class="mb-2">Give a precise location: street, estate, landmark or ward.</li>
+            <li class="mb-2">Say when it started and who is affected.</li>
+            <li>Keep your reference number to track progress.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card mt-3"><div class="card-header"><i class="bi bi-tags me-2"></i>Categories</div>
+        <ul class="list-group list-group-flush small">
+          {% for c in categories %}<li class="list-group-item"><i class="bi bi-{{ c.icon }} text-primary me-2"></i><strong>{{ c.name }}</strong><div class="text-muted">{{ c.description }}</div></li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}<script>
+(function () {
+  var field = document.getElementById("id_title"), out = document.getElementById("title-count");
+  if (!field || !out) return;
+  function update() { out.textContent = field.value.length + " / 150"; }
+  field.addEventListener("input", update); update();
+})();
+</script>{% endblock %}

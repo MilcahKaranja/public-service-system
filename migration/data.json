@@ -1,0 +1,970 @@
+[
+{
+  "model": "accounts.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$6fyxKlHLqCgRSrraY6rVGN$vfZN4Swva5MNBkClrjZc9LG27Ddy+gR8TbQxFgShptM=",
+    "last_login": "2026-12-15T08:29:06.902Z",
+    "is_superuser": true,
+    "email": "admin@demo.local",
+    "full_name": "Milcah Karanja",
+    "phone_number": "",
+    "role": "ADMINISTRATOR",
+    "is_active": true,
+    "is_staff": true,
+    "date_joined": "2026-12-08T14:16:05.662Z",
+    "updated_at": "2026-12-15T08:26:46.655Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$TXHclMZ800AnMJ5jm1PILy$ZInapOmwjPsQmiL+oKFMfFM6kwPGcayLUa/aXlTfJYQ=",
+    "last_login": null,
+    "is_superuser": false,
+    "email": "amina@demo.local",
+    "full_name": "Amina Otieno",
+    "phone_number": "+254 700 111 222",
+    "role": "CITIZEN",
+    "is_active": true,
+    "is_staff": false,
+    "date_joined": "2026-12-08T14:16:07.066Z",
+    "updated_at": "2026-12-08T14:16:09.009Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 3,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$sB55breXBJ8LZHmyiX00ux$WS9+dC13xT/A4v9GQz6KxqSzapF6gCgTvtqKeDty9mg=",
+    "last_login": null,
+    "is_superuser": false,
+    "email": "brian@demo.local",
+    "full_name": "Brian Kiptoo",
+    "phone_number": "+254 711 333 444",
+    "role": "CITIZEN",
+    "is_active": true,
+    "is_staff": false,
+    "date_joined": "2026-12-08T14:16:09.011Z",
+    "updated_at": "2026-12-08T14:16:10.366Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 4,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$DGSXAWbwvgsteao9ZSiecK$I43QSa7c98OzhPwF9iLntfNp4Jc3fhXAkOKUraZ/fsE=",
+    "last_login": null,
+    "is_superuser": false,
+    "email": "carol@demo.local",
+    "full_name": "Carol Njeri",
+    "phone_number": "",
+    "role": "CITIZEN",
+    "is_active": true,
+    "is_staff": false,
+    "date_joined": "2026-12-08T14:16:10.368Z",
+    "updated_at": "2026-12-08T14:16:11.647Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "accounts.user",
+  "pk": 5,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$AWUwLswUiIa2BlnoJp8wGy$2mU0EC2VMxPBTb2hGA4tYUL9U342/IhjcmBEJplytb0=",
+    "last_login": "2026-12-15T08:28:09.678Z",
+    "is_superuser": false,
+    "email": "joy.kim@gamil.com",
+    "full_name": "Joyce Kimani",
+    "phone_number": "+2547236712765",
+    "role": "CITIZEN",
+    "is_active": true,
+    "is_staff": false,
+    "date_joined": "2026-12-15T07:51:28.207Z",
+    "updated_at": "2026-12-15T08:28:56.222Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "departments.department",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-12-08T14:16:05.645Z",
+    "updated_at": "2026-12-08T14:16:05.645Z",
+    "is_active": true,
+    "name": "Roads and Infrastructure",
+    "description": "Maintains roads, bridges, drainage and pedestrian walkways.",
+    "contact_email": "roads@county.local",
+    "contact_phone": ""
+  }
+},
+{
+  "model": "departments.department",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-12-08T14:16:05.648Z",
+    "updated_at": "2026-12-08T14:16:05.648Z",
+    "is_active": true,
+    "name": "Sanitation Department",
+    "description": "Garbage collection, street cleaning and waste management.",
+    "contact_email": "sanitation@county.local",
+    "contact_phone": ""
+  }
+},
+{
+  "model": "departments.department",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-12-08T14:16:05.649Z",
+    "updated_at": "2026-12-08T14:16:05.650Z",
+    "is_active": true,
+    "name": "Water Services",
+    "description": "Water supply, pipe repairs and sewer services.",
+    "contact_email": "water@county.local",
+    "contact_phone": ""
+  }
+},
+{
+  "model": "departments.department",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-12-08T14:16:05.651Z",
+    "updated_at": "2026-12-08T14:16:05.651Z",
+    "is_active": true,
+    "name": "Electricity and Public Lighting",
+    "description": "Streetlights, public electrical installations and outages.",
+    "contact_email": "lighting@county.local",
+    "contact_phone": ""
+  }
+},
+{
+  "model": "departments.department",
+  "pk": 5,
+  "fields": {
+    "created_at": "2026-12-08T14:16:05.652Z",
+    "updated_at": "2026-12-08T14:16:05.652Z",
+    "is_active": true,
+    "name": "General Public Services",
+    "description": "Markets, parks, public facilities and other services.",
+    "contact_email": "services@county.local",
+    "contact_phone": ""
+  }
+},
+{
+  "model": "complaints.category",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-12-08T14:16:05.653Z",
+    "updated_at": "2026-12-08T14:16:05.653Z",
+    "is_active": true,
+    "name": "Roads",
+    "code": "roads",
+    "description": "Potholes, damaged roads, blocked drainage, broken walkways.",
+    "icon": "cone-striped",
+    "default_department": 1
+  }
+},
+{
+  "model": "complaints.category",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-12-08T14:16:05.655Z",
+    "updated_at": "2026-12-08T14:16:05.655Z",
+    "is_active": true,
+    "name": "Sanitation",
+    "code": "sanitation",
+    "description": "Uncollected garbage, illegal dumping, dirty public areas.",
+    "icon": "trash3",
+    "default_department": 2
+  }
+},
+{
+  "model": "complaints.category",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-12-08T14:16:05.656Z",
+    "updated_at": "2026-12-08T14:16:05.656Z",
+    "is_active": true,
+    "name": "Water",
+    "code": "water",
+    "description": "Water supply interruptions, burst pipes, sewer leaks.",
+    "icon": "droplet-half",
+    "default_department": 3
+  }
+},
+{
+  "model": "complaints.category",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-12-08T14:16:05.657Z",
+    "updated_at": "2026-12-08T14:16:05.657Z",
+    "is_active": true,
+    "name": "Electricity",
+    "code": "electricity",
+    "description": "Broken streetlights, exposed wires, public power faults.",
+    "icon": "lightbulb",
+    "default_department": 4
+  }
+},
+{
+  "model": "complaints.category",
+  "pk": 5,
+  "fields": {
+    "created_at": "2026-12-08T14:16:05.658Z",
+    "updated_at": "2026-12-08T14:16:05.658Z",
+    "is_active": true,
+    "name": "Other Public Services",
+    "code": "other",
+    "description": "Delayed services, public facilities and anything else.",
+    "icon": "building",
+    "default_department": 5
+  }
+},
+{
+  "model": "complaints.complaint",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-09-24T11:16:11.648Z",
+    "updated_at": "2026-12-08T14:16:11.683Z",
+    "reference": "PSR-2026-00001",
+    "title": "Garbage not collected for two weeks",
+    "description": "The garbage bins at Block C have not been emptied for two weeks. The waste is overflowing onto the road and attracting stray dogs.",
+    "category": 2,
+    "location": "Kilimani Estate, Block C",
+    "citizen": [
+      "amina@demo.local"
+    ],
+    "department": 2,
+    "status": "RESOLVED",
+    "resolution_details": "Garbage collected and bins replaced. Collection schedule restored to twice weekly.",
+    "resolved_at": "2026-11-23T11:16:11.648Z"
+  }
+},
+{
+  "model": "complaints.complaint",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-10-29T11:16:11.648Z",
+    "updated_at": "2026-12-08T14:16:11.693Z",
+    "reference": "PSR-2026-00002",
+    "title": "Broken streetlight near the bus stop",
+    "description": "The streetlight next to the bus stop has been off for over a month, making the area unsafe for pedestrians at night.",
+    "category": 4,
+    "location": "Ngong Road, opposite Prestige Plaza",
+    "citizen": [
+      "amina@demo.local"
+    ],
+    "department": 4,
+    "status": "IN_PROGRESS",
+    "resolution_details": "",
+    "resolved_at": null
+  }
+},
+{
+  "model": "complaints.complaint",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-12-05T11:16:11.648Z",
+    "updated_at": "2026-12-08T14:16:11.698Z",
+    "reference": "PSR-2026-00003",
+    "title": "No water supply for three days",
+    "description": "Our area has had no water supply since Monday. No notice was given and residents are buying water from vendors.",
+    "category": 3,
+    "location": "Umoja II, Phase 3",
+    "citizen": [
+      "amina@demo.local"
+    ],
+    "department": null,
+    "status": "PENDING",
+    "resolution_details": "",
+    "resolved_at": null
+  }
+},
+{
+  "model": "complaints.complaint",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-08-10T11:16:11.648Z",
+    "updated_at": "2026-12-08T14:16:11.708Z",
+    "reference": "PSR-2026-00004",
+    "title": "Large pothole causing accidents",
+    "description": "A large pothole on the service lane has caused two motorbike accidents this week. It fills with water when it rains.",
+    "category": 1,
+    "location": "Thika Road service lane, near Roysambu",
+    "citizen": [
+      "brian@demo.local"
+    ],
+    "department": 1,
+    "status": "RESOLVED",
+    "resolution_details": "Pothole filled and the road section resurfaced by the maintenance crew.",
+    "resolved_at": "2026-11-14T11:16:11.648Z"
+  }
+},
+{
+  "model": "complaints.complaint",
+  "pk": 5,
+  "fields": {
+    "created_at": "2026-11-18T11:16:11.648Z",
+    "updated_at": "2026-12-08T14:16:11.716Z",
+    "reference": "PSR-2026-00005",
+    "title": "Blocked drainage flooding the road",
+    "description": "The drainage channel is blocked with soil and plastic, causing the road to flood every time it rains.",
+    "category": 1,
+    "location": "Kasarani, Mwiki Road junction",
+    "citizen": [
+      "brian@demo.local"
+    ],
+    "department": 1,
+    "status": "IN_PROGRESS",
+    "resolution_details": "",
+    "resolved_at": null
+  }
+},
+{
+  "model": "complaints.complaint",
+  "pk": 6,
+  "fields": {
+    "created_at": "2026-11-30T11:16:11.648Z",
+    "updated_at": "2026-12-08T14:16:11.720Z",
+    "reference": "PSR-2026-00006",
+    "title": "Public toilet at the market closed",
+    "description": "The public toilet at Gate 2 has been locked for weeks without explanation. Traders and customers have nowhere to go.",
+    "category": 5,
+    "location": "Gikomba Market, Gate 2",
+    "citizen": [
+      "brian@demo.local"
+    ],
+    "department": null,
+    "status": "PENDING",
+    "resolution_details": "",
+    "resolved_at": null
+  }
+},
+{
+  "model": "complaints.complaint",
+  "pk": 7,
+  "fields": {
+    "created_at": "2026-10-14T11:16:11.648Z",
+    "updated_at": "2026-12-08T14:16:11.734Z",
+    "reference": "PSR-2026-00007",
+    "title": "Burst pipe wasting water",
+    "description": "A main water pipe has burst and water has been flowing onto the road for two days. The road surface is getting damaged.",
+    "category": 3,
+    "location": "Langata Road, near Carnivore junction",
+    "citizen": [
+      "carol@demo.local"
+    ],
+    "department": 3,
+    "status": "RESOLVED",
+    "resolution_details": "Burst pipe replaced and water supply restored. Road surface cleaned.",
+    "resolved_at": "2026-11-27T11:16:11.648Z"
+  }
+},
+{
+  "model": "complaints.complaint",
+  "pk": 8,
+  "fields": {
+    "created_at": "2026-12-07T11:16:11.648Z",
+    "updated_at": "2026-12-08T14:16:11.738Z",
+    "reference": "PSR-2026-00008",
+    "title": "Illegal dumping site behind school",
+    "description": "People are dumping waste on the empty plot behind the school. The smell is affecting pupils and there is a fire risk.",
+    "category": 2,
+    "location": "Kibera, Olympic Primary School",
+    "citizen": [
+      "carol@demo.local"
+    ],
+    "department": null,
+    "status": "PENDING",
+    "resolution_details": "",
+    "resolved_at": null
+  }
+},
+{
+  "model": "complaints.complaint",
+  "pk": 9,
+  "fields": {
+    "created_at": "2026-11-26T11:16:11.648Z",
+    "updated_at": "2026-12-08T14:16:11.748Z",
+    "reference": "PSR-2026-00009",
+    "title": "Exposed electrical wires on pole",
+    "description": "There are exposed electrical wires hanging low from a pole near the shops. Children play in the area and it is dangerous.",
+    "category": 4,
+    "location": "Westlands, Mpaka Road",
+    "citizen": [
+      "carol@demo.local"
+    ],
+    "department": 4,
+    "status": "IN_PROGRESS",
+    "resolution_details": "",
+    "resolved_at": null
+  }
+},
+{
+  "model": "complaints.complaint",
+  "pk": 10,
+  "fields": {
+    "created_at": "2026-12-15T07:53:24.709Z",
+    "updated_at": "2026-12-15T08:25:01.536Z",
+    "reference": "PSR-2026-00010",
+    "title": "Power Blackout",
+    "description": "We have not had power for more than two weeks.",
+    "category": 4,
+    "location": "Kikuyu Town",
+    "citizen": [
+      "joy.kim@gamil.com"
+    ],
+    "department": 4,
+    "status": "IN_PROGRESS",
+    "resolution_details": "",
+    "resolved_at": null
+  }
+},
+{
+  "model": "complaints.complaint",
+  "pk": 11,
+  "fields": {
+    "created_at": "2026-12-15T08:22:28.606Z",
+    "updated_at": "2026-12-15T08:22:28.607Z",
+    "reference": "PSR-2026-00011",
+    "title": "Security concerns",
+    "description": "there has been security concerns at the bus stop. people are mugged daytime and left injured.",
+    "category": 5,
+    "location": "Kiambaa",
+    "citizen": [
+      "joy.kim@gamil.com"
+    ],
+    "department": null,
+    "status": "PENDING",
+    "resolution_details": "",
+    "resolved_at": null
+  }
+},
+{
+  "model": "complaints.complaintstatushistory",
+  "pk": 1,
+  "fields": {
+    "complaint": 1,
+    "event": "SUBMITTED",
+    "previous_status": "",
+    "new_status": "PENDING",
+    "remarks": "Complaint submitted by citizen.",
+    "updated_by": [
+      "amina@demo.local"
+    ],
+    "timestamp": "2026-09-24T11:16:11.648Z"
+  }
+},
+{
+  "model": "complaints.complaintstatushistory",
+  "pk": 2,
+  "fields": {
+    "complaint": 1,
+    "event": "ASSIGNMENT",
+    "previous_status": "PENDING",
+    "new_status": "PENDING",
+    "remarks": "Assigned to Sanitation Department. Routed to the responsible department.",
+    "updated_by": [
+      "admin@demo.local"
+    ],
+    "timestamp": "2026-10-09T11:16:11.648Z"
+  }
+},
+{
+  "model": "complaints.complaintstatushistory",
+  "pk": 3,
+  "fields": {
+    "complaint": 1,
+    "event": "STATUS_CHANGE",
+    "previous_status": "PENDING",
+    "new_status": "IN_PROGRESS",
+    "remarks": "Inspection team dispatched to the site.",
+    "updated_by": [
+      "admin@demo.local"
+    ],
+    "timestamp": "2026-10-24T11:16:11.648Z"
+  }
+},
+{
+  "model": "complaints.complaintstatushistory",
+  "pk": 4,
+  "fields": {
+    "complaint": 1,
+    "event": "STATUS_CHANGE",
+    "previous_status": "IN_PROGRESS",
+    "new_status": "RESOLVED",
+    "remarks": "Work completed and verified.",
+    "updated_by": [
+      "admin@demo.local"
+    ],
+    "timestamp": "2026-11-08T11:16:11.648Z"
+  }
+},
+{
+  "model": "complaints.complaintstatushistory",
+  "pk": 5,
+  "fields": {
+    "complaint": 2,
+    "event": "SUBMITTED",
+    "previous_status": "",
+    "new_status": "PENDING",
+    "remarks": "Complaint submitted by citizen.",
+    "updated_by": [
+      "amina@demo.local"
+    ],
+    "timestamp": "2026-10-29T11:16:11.648Z"
+  }
+},
+{
+  "model": "complaints.complaintstatushistory",
+  "pk": 6,
+  "fields": {
+    "complaint": 2,
+    "event": "ASSIGNMENT",
+    "previous_status": "PENDING",
+    "new_status": "PENDING",
+    "remarks": "Assigned to Electricity and Public Lighting. Routed to the responsible department.",
+    "updated_by": [
+      "admin@demo.local"
+    ],
+    "timestamp": "2026-11-08T11:16:11.648Z"
+  }
+},
+{
+  "model": "complaints.complaintstatushistory",
+  "pk": 7,
+  "fields": {
+    "complaint": 2,
+    "event": "STATUS_CHANGE",
+    "previous_status": "PENDING",
+    "new_status": "IN_PROGRESS",
+    "remarks": "Inspection team dispatched to the site.",
+    "updated_by": [
+      "admin@demo.local"
+    ],
+    "timestamp": "2026-11-18T11:16:11.648Z"
+  }
+},
+{
+  "model": "complaints.complaintstatushistory",
+  "pk": 8,
+  "fields": {
+    "complaint": 3,
+    "event": "SUBMITTED",
+    "previous_status": "",
+    "new_status": "PENDING",
+    "remarks": "Complaint submitted by citizen.",
+    "updated_by": [
+      "amina@demo.local"
+    ],
+    "timestamp": "2026-12-05T11:16:11.648Z"
+  }
+},
+{
+  "model": "complaints.complaintstatushistory",
+  "pk": 9,
+  "fields": {
+    "complaint": 4,
+    "event": "SUBMITTED",
+    "previous_status": "",
+    "new_status": "PENDING",
+    "remarks": "Complaint submitted by citizen.",
+    "updated_by": [
+      "brian@demo.local"
+    ],
+    "timestamp": "2026-08-10T11:16:11.648Z"
+  }
+},
+{
+  "model": "complaints.complaintstatushistory",
+  "pk": 10,
+  "fields": {
+    "complaint": 4,
+    "event": "ASSIGNMENT",
+    "previous_status": "PENDING",
+    "new_status": "PENDING",
+    "remarks": "Assigned to Roads and Infrastructure. Routed to the responsible department.",
+    "updated_by": [
+      "admin@demo.local"
+    ],
+    "timestamp": "2026-09-03T11:16:11.648Z"
+  }
+},
+{
+  "model": "complaints.complaintstatushistory",
+  "pk": 11,
+  "fields": {
+    "complaint": 4,
+    "event": "STATUS_CHANGE",
+    "previous_status": "PENDING",
+    "new_status": "IN_PROGRESS",
+    "remarks": "Inspection team dispatched to the site.",
+    "updated_by": [
+      "admin@demo.local"
+    ],
+    "timestamp": "2026-09-27T11:16:11.648Z"
+  }
+},
+{
+  "model": "complaints.complaintstatushistory",
+  "pk": 12,
+  "fields": {
+    "complaint": 4,
+    "event": "STATUS_CHANGE",
+    "previous_status": "IN_PROGRESS",
+    "new_status": "RESOLVED",
+    "remarks": "Work completed and verified.",
+    "updated_by": [
+      "admin@demo.local"
+    ],
+    "timestamp": "2026-10-21T11:16:11.648Z"
+  }
+},
+{
+  "model": "complaints.complaintstatushistory",
+  "pk": 13,
+  "fields": {
+    "complaint": 5,
+    "event": "SUBMITTED",
+    "previous_status": "",
+    "new_status": "PENDING",
+    "remarks": "Complaint submitted by citizen.",
+    "updated_by": [
+      "brian@demo.local"
+    ],
+    "timestamp": "2026-11-18T11:16:11.648Z"
+  }
+},
+{
+  "model": "complaints.complaintstatushistory",
+  "pk": 14,
+  "fields": {
+    "complaint": 5,
+    "event": "ASSIGNMENT",
+    "previous_status": "PENDING",
+    "new_status": "PENDING",
+    "remarks": "Assigned to Roads and Infrastructure. Routed to the responsible department.",
+    "updated_by": [
+      "admin@demo.local"
+    ],
+    "timestamp": "2026-11-23T11:16:11.648Z"
+  }
+},
+{
+  "model": "complaints.complaintstatushistory",
+  "pk": 15,
+  "fields": {
+    "complaint": 5,
+    "event": "STATUS_CHANGE",
+    "previous_status": "PENDING",
+    "new_status": "IN_PROGRESS",
+    "remarks": "Inspection team dispatched to the site.",
+    "updated_by": [
+      "admin@demo.local"
+    ],
+    "timestamp": "2026-11-28T11:16:11.648Z"
+  }
+},
+{
+  "model": "complaints.complaintstatushistory",
+  "pk": 16,
+  "fields": {
+    "complaint": 6,
+    "event": "SUBMITTED",
+    "previous_status": "",
+    "new_status": "PENDING",
+    "remarks": "Complaint submitted by citizen.",
+    "updated_by": [
+      "brian@demo.local"
+    ],
+    "timestamp": "2026-11-30T11:16:11.648Z"
+  }
+},
+{
+  "model": "complaints.complaintstatushistory",
+  "pk": 17,
+  "fields": {
+    "complaint": 7,
+    "event": "SUBMITTED",
+    "previous_status": "",
+    "new_status": "PENDING",
+    "remarks": "Complaint submitted by citizen.",
+    "updated_by": [
+      "carol@demo.local"
+    ],
+    "timestamp": "2026-10-14T11:16:11.648Z"
+  }
+},
+{
+  "model": "complaints.complaintstatushistory",
+  "pk": 18,
+  "fields": {
+    "complaint": 7,
+    "event": "ASSIGNMENT",
+    "previous_status": "PENDING",
+    "new_status": "PENDING",
+    "remarks": "Assigned to Water Services. Routed to the responsible department.",
+    "updated_by": [
+      "admin@demo.local"
+    ],
+    "timestamp": "2026-10-25T11:16:11.648Z"
+  }
+},
+{
+  "model": "complaints.complaintstatushistory",
+  "pk": 19,
+  "fields": {
+    "complaint": 7,
+    "event": "STATUS_CHANGE",
+    "previous_status": "PENDING",
+    "new_status": "IN_PROGRESS",
+    "remarks": "Inspection team dispatched to the site.",
+    "updated_by": [
+      "admin@demo.local"
+    ],
+    "timestamp": "2026-11-05T11:16:11.648Z"
+  }
+},
+{
+  "model": "complaints.complaintstatushistory",
+  "pk": 20,
+  "fields": {
+    "complaint": 7,
+    "event": "STATUS_CHANGE",
+    "previous_status": "IN_PROGRESS",
+    "new_status": "RESOLVED",
+    "remarks": "Work completed and verified.",
+    "updated_by": [
+      "admin@demo.local"
+    ],
+    "timestamp": "2026-11-16T11:16:11.648Z"
+  }
+},
+{
+  "model": "complaints.complaintstatushistory",
+  "pk": 21,
+  "fields": {
+    "complaint": 8,
+    "event": "SUBMITTED",
+    "previous_status": "",
+    "new_status": "PENDING",
+    "remarks": "Complaint submitted by citizen.",
+    "updated_by": [
+      "carol@demo.local"
+    ],
+    "timestamp": "2026-12-07T11:16:11.648Z"
+  }
+},
+{
+  "model": "complaints.complaintstatushistory",
+  "pk": 22,
+  "fields": {
+    "complaint": 9,
+    "event": "SUBMITTED",
+    "previous_status": "",
+    "new_status": "PENDING",
+    "remarks": "Complaint submitted by citizen.",
+    "updated_by": [
+      "carol@demo.local"
+    ],
+    "timestamp": "2026-11-26T11:16:11.648Z"
+  }
+},
+{
+  "model": "complaints.complaintstatushistory",
+  "pk": 23,
+  "fields": {
+    "complaint": 9,
+    "event": "ASSIGNMENT",
+    "previous_status": "PENDING",
+    "new_status": "PENDING",
+    "remarks": "Assigned to Electricity and Public Lighting. Routed to the responsible department.",
+    "updated_by": [
+      "admin@demo.local"
+    ],
+    "timestamp": "2026-11-29T11:16:11.648Z"
+  }
+},
+{
+  "model": "complaints.complaintstatushistory",
+  "pk": 24,
+  "fields": {
+    "complaint": 9,
+    "event": "STATUS_CHANGE",
+    "previous_status": "PENDING",
+    "new_status": "IN_PROGRESS",
+    "remarks": "Inspection team dispatched to the site.",
+    "updated_by": [
+      "admin@demo.local"
+    ],
+    "timestamp": "2026-12-02T11:16:11.648Z"
+  }
+},
+{
+  "model": "complaints.complaintstatushistory",
+  "pk": 25,
+  "fields": {
+    "complaint": 10,
+    "event": "SUBMITTED",
+    "previous_status": "",
+    "new_status": "PENDING",
+    "remarks": "Complaint submitted by citizen.",
+    "updated_by": [
+      "joy.kim@gamil.com"
+    ],
+    "timestamp": "2026-12-15T07:53:24.719Z"
+  }
+},
+{
+  "model": "complaints.complaintstatushistory",
+  "pk": 26,
+  "fields": {
+    "complaint": 11,
+    "event": "SUBMITTED",
+    "previous_status": "",
+    "new_status": "PENDING",
+    "remarks": "Complaint submitted by citizen.",
+    "updated_by": [
+      "joy.kim@gamil.com"
+    ],
+    "timestamp": "2026-12-15T08:22:28.617Z"
+  }
+},
+{
+  "model": "complaints.complaintstatushistory",
+  "pk": 27,
+  "fields": {
+    "complaint": 10,
+    "event": "ASSIGNMENT",
+    "previous_status": "PENDING",
+    "new_status": "PENDING",
+    "remarks": "Assigned to Electricity and Public Lighting.",
+    "updated_by": [
+      "admin@demo.local"
+    ],
+    "timestamp": "2026-12-15T08:25:01.519Z"
+  }
+},
+{
+  "model": "complaints.complaintstatushistory",
+  "pk": 28,
+  "fields": {
+    "complaint": 10,
+    "event": "STATUS_CHANGE",
+    "previous_status": "PENDING",
+    "new_status": "IN_PROGRESS",
+    "remarks": "This complaint is been attended to.",
+    "updated_by": [
+      "admin@demo.local"
+    ],
+    "timestamp": "2026-12-15T08:25:01.540Z"
+  }
+},
+{
+  "model": "core.notification",
+  "pk": 1,
+  "fields": {
+    "created_at": "2026-12-15T07:51:29.650Z",
+    "updated_at": "2026-12-15T07:51:29.656Z",
+    "recipient": [
+      "joy.kim@gamil.com"
+    ],
+    "complaint": null,
+    "message": "Welcome, Milcah! Your citizen account is ready.",
+    "is_read": false
+  }
+},
+{
+  "model": "core.notification",
+  "pk": 2,
+  "fields": {
+    "created_at": "2026-12-15T07:53:24.729Z",
+    "updated_at": "2026-12-15T07:53:24.730Z",
+    "recipient": [
+      "joy.kim@gamil.com"
+    ],
+    "complaint": 10,
+    "message": "Complaint PSR-2026-00010 received. We will review it shortly.",
+    "is_read": true
+  }
+},
+{
+  "model": "core.notification",
+  "pk": 3,
+  "fields": {
+    "created_at": "2026-12-15T07:53:24.747Z",
+    "updated_at": "2026-12-15T07:53:24.748Z",
+    "recipient": [
+      "admin@demo.local"
+    ],
+    "complaint": 10,
+    "message": "New complaint PSR-2026-00010: Power Blackout",
+    "is_read": false
+  }
+},
+{
+  "model": "core.notification",
+  "pk": 4,
+  "fields": {
+    "created_at": "2026-12-15T08:22:28.621Z",
+    "updated_at": "2026-12-15T08:22:28.622Z",
+    "recipient": [
+      "joy.kim@gamil.com"
+    ],
+    "complaint": 11,
+    "message": "Complaint PSR-2026-00011 received. We will review it shortly.",
+    "is_read": false
+  }
+},
+{
+  "model": "core.notification",
+  "pk": 5,
+  "fields": {
+    "created_at": "2026-12-15T08:22:28.631Z",
+    "updated_at": "2026-12-15T08:22:28.632Z",
+    "recipient": [
+      "admin@demo.local"
+    ],
+    "complaint": 11,
+    "message": "New complaint PSR-2026-00011: Security concerns",
+    "is_read": false
+  }
+},
+{
+  "model": "core.notification",
+  "pk": 6,
+  "fields": {
+    "created_at": "2026-12-15T08:25:01.530Z",
+    "updated_at": "2026-12-15T08:25:01.531Z",
+    "recipient": [
+      "joy.kim@gamil.com"
+    ],
+    "complaint": 10,
+    "message": "Your complaint PSR-2026-00010 was assigned to Electricity and Public Lighting.",
+    "is_read": false
+  }
+},
+{
+  "model": "core.notification",
+  "pk": 7,
+  "fields": {
+    "created_at": "2026-12-15T08:25:01.544Z",
+    "updated_at": "2026-12-15T08:25:01.545Z",
+    "recipient": [
+      "joy.kim@gamil.com"
+    ],
+    "complaint": 10,
+    "message": "Work has started on your complaint PSR-2026-00010 by Electricity and Public Lighting.",
+    "is_read": false
+  }
+}
+]

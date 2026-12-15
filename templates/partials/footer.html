@@ -1,0 +1,36 @@
+<footer class="psr-footer no-print">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-5">
+        <div class="d-flex align-items-center gap-2 mb-2"><span class="brand-mark"><i class="bi bi-megaphone-fill"></i></span><strong class="text-white fs-5">{{ site_name }}</strong></div>
+        <p class="mb-0">{{ site_tagline }}. Report problems with roads, sanitation, water, electricity and other public services, and follow every step until they are resolved.</p>
+      </div>
+      <div class="col-6 col-md-3">
+        {% if user.is_authenticated and user.is_administrator %}
+        <h6>Administration</h6>
+        <ul class="list-unstyled mb-0">
+          <li><a href="{% url 'complaints:manage_list' %}">All complaints</a></li>
+          <li><a href="{% url 'departments:list' %}">Departments</a></li>
+          <li><a href="{% url 'reports:index' %}">Reports</a></li>
+        </ul>
+        {% else %}
+        <h6>Citizens</h6>
+        <ul class="list-unstyled mb-0">
+          {% if not user.is_authenticated %}<li><a href="{% url 'accounts:register' %}">Create an account</a></li>{% endif %}
+          <li><a href="{% url 'complaints:create' %}">Submit a complaint</a></li>
+          <li><a href="{% url 'complaints:track' %}">Track a complaint</a></li>
+        </ul>
+        {% endif %}
+      </div>
+      <div class="col-6 col-md-4">
+        <h6>Service categories</h6>
+        <p class="mb-0">Roads · Sanitation · Water · Electricity · Other public services</p>
+      </div>
+    </div>
+    <hr class="border-secondary my-4">
+    <div class="d-flex flex-column flex-md-row justify-content-between small gap-2">
+      <span>&copy; {% now "Y" %} {{ site_name }} — Public Service Request and Complaint Management System</span>
+      <span>OOP-1 Academic Project</span>
+    </div>
+  </div>
+</footer>

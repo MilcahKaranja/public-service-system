@@ -1,0 +1,35 @@
+{% load complaint_tags %}
+{% if complaints %}
+<div class="table-responsive">
+  <table class="table table-psr table-responsive-stack align-middle">
+    <thead>
+      <tr>
+        <th>Reference</th><th>Complaint</th><th>Category</th>
+        {% if show_citizen %}<th>Citizen</th>{% endif %}
+        <th>Department</th><th>Status</th><th>Submitted</th><th class="text-end">Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in complaints %}
+      <tr>
+        <td data-label="Reference"><a class="ref-chip ref-link" href="{{ c.get_absolute_url }}">{{ c.reference }}</a></td>
+        <td data-label="Complaint" class="title-cell"><a href="{{ c.get_absolute_url }}">{{ c.title }}</a><div class="small text-muted text-truncate"><i class="bi bi-geo-alt"></i> {{ c.location }}</div></td>
+        <td data-label="Category"><i class="bi bi-{{ c.category.icon }} text-primary me-1"></i>{{ c.category.name }}</td>
+        {% if show_citizen %}<td data-label="Citizen">{{ c.citizen.full_name }}</td>{% endif %}
+        <td data-label="Department">{% if c.department %}{{ c.department.name }}{% else %}<span class="text-muted fst-italic">Unassigned</span>{% endif %}</td>
+        <td data-label="Status">{% status_badge c.status %}</td>
+        <td data-label="Submitted"><span title="{{ c.created_at }}">{{ c.created_at|date:"d M Y" }}</span></td>
+        <td data-label="Action" class="text-end"><a class="btn btn-sm btn-light-soft" href="{{ c.get_absolute_url }}">{% if user.is_administrator %}Manage{% else %}View{% endif %} <i class="bi bi-arrow-right"></i></a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="empty-state">
+  <i class="bi bi-inbox"></i>
+  <h5 class="text-muted">{{ empty_title|default:"No complaints found" }}</h5>
+  <p class="mb-3">{{ empty_text|default:"Try changing your search or filters." }}</p>
+  {% if empty_action_url %}<a class="btn btn-primary" href="{{ empty_action_url }}"><i class="bi bi-plus-lg me-1"></i>{{ empty_action_label }}</a>{% endif %}
+</div>
+{% endif %}

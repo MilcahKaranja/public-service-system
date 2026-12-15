@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% load complaint_tags %}
+{% block title %}{{ complaint.reference }}{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb">
+      {% if user.is_administrator %}<li class="breadcrumb-item"><a href="{% url 'complaints:manage_list' %}">Complaints</a></li>
+      {% else %}<li class="breadcrumb-item"><a href="{% url 'complaints:my_list' %}">My complaints</a></li>{% endif %}
+      <li class="breadcrumb-item active">{{ complaint.reference }}</li>
+    </ol></nav>
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+      <div>
+        <span class="ref-chip mb-2 d-inline-block">{{ complaint.reference }}</span>
+        <h1>{{ complaint.title }}</h1>
+      </div>
+      <div class="fs-6">{% status_badge complaint.status %}</div>
+    </div>
+  </div>
+
+  <div class="card mb-4"><div class="card-body">
+    <div class="tracker" aria-label="Complaint progress">
+      <div class="tracker-fill" style="width: {% if complaint.status == 'PENDING' %}0{% elif complaint.status == 'IN_PROGRESS' %}42{% else %}84{% endif %}%"></div>
+      {% for s in states %}
+        <div class="tracker-step {% if s.progress < state.progress %}done{% elif s.code == state.code %}{% if state.code == 'RESOLVED' %}done{% else %}current{% endif %}{% endif %}">
+          <div class="tracker-dot"><i class="bi bi-{{ s.icon }}"></i></div><small>{{ s.label }}</small>
+        </div>
+      {% endfor %}
+    </div>
+  </div></div>
+
+  <div class="row g-4">
+    <div class="col-lg-8 d-flex flex-column gap-4">
+      <div class="card">
+        <div class="card-header"><i class="bi bi-file-text me-2"></i>Complaint details</div>
+        <div class="card-body">
+          <p style="white-space: pre-line" class="mb-0">{{ complaint.description }}</p>
+        </div>
+      </div>
+
+      {% if complaint.is_resolved %}
+      <div class="resolution-box">
+        <div class="d-flex align-items-center gap-2 mb-2"><i class="bi bi-patch-check-fill text-success fs-5"></i><strong class="text-success">Resolution details</strong><span class="small text-muted ms-auto">{{ complaint.resolved_at|date:"d M Y, H:i" }}</span></div>
+        <p class="mb-0" style="white-space: pre-line" id="resolution-details">{{ complaint.resolution_details }}</p>
+      </div>
+      {% endif %}
+
+      <div class="card">
+        <div class="card-header"><i class="bi bi-clock-history me-2"></i>Status history</div>
+        <div class="card-body">
+          <ul class="timeline" id="history">
+            {% for h in history %}
+            <li>
+              <span class="tl-icon">{% if h.event == 'SUBMITTED' %}<i class="bi bi-send text-primary"></i>{% elif h.event == 'ASSIGNMENT' %}<i class="bi bi-diagram-3 text-primary"></i>{% elif h.event == 'NOTE' %}<i class="bi bi-chat-left-text text-secondary"></i>{% elif h.new_status == 'RESOLVED' %}<i class="bi bi-check-lg text-success"></i>{% else %}<i class="bi bi-arrow-repeat text-warning"></i>{% endif %}</span>
+              <div class="d-flex flex-wrap align-items-center gap-2">
+                <strong>{{ h.get_event_display }}</strong>
+                {% if h.is_status_change %}{% status_badge h.previous_status %} <i class="bi bi-arrow-right small text-muted"></i> {% status_badge h.new_status %}{% elif h.event == 'SUBMITTED' %}{% status_badge h.new_status %}{% endif %}
+              </div>
+              {% if h.remarks %}<div class="mt-1">{{ h.remarks }}</div>{% endif %}
+              <div class="tl-time mt-1">{{ h.timestamp|date:"d M Y, H:i" }} · {% if h.updated_by %}{% if h.updated_by.is_administrator %}Administrator {{ h.updated_by.full_name }}{% else %}{{ h.updated_by.full_name }}{% endif %}{% else %}System{% endif %}</div>
+            </li>
+            {% empty %}<li class="text-muted">No history recorded.</li>{% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4 d-flex flex-column gap-4">
+      <div class="card"><div class="card-body">
+        <dl class="meta-list mb-0">
+          <dt>Category</dt><dd><i class="bi bi-{{ complaint.category.icon }} text-primary me-1"></i>{{ complaint.category.name }}</dd>
+          <dt>Location</dt><dd><i class="bi bi-geo-alt text-danger me-1"></i>{{ complaint.location }}</dd>
+          <dt>Assigned department</dt><dd id="assigned-department">{% if complaint.department %}<i class="bi bi-building me-1"></i>{{ complaint.department.name }}{% else %}<span class="text-muted fst-italic">Awaiting assignment</span>{% endif %}</dd>
+          <dt>Submitted</dt><dd>{{ complaint.created_at|date:"d M Y, H:i" }}</dd>
+          <dt>Last updated</dt><dd>{{ complaint.updated_at|date:"d M Y, H:i" }}</dd>
+          {% if user.is_administrator %}<dt>Citizen</dt><dd class="mb-0"><a href="{% url 'accounts:citizen_detail' complaint.citizen.pk %}">{{ complaint.citizen.full_name }}</a><div class="small text-muted">{{ complaint.citizen.email }}{% if complaint.citizen.phone_number %} · {{ complaint.citizen.phone_number }}{% endif %}</div></dd>{% endif %}
+        </dl>
+      </div></div>
+
+      {% if manage_form %}
+      <div class="card border-primary-subtle" id="manage">
+        <div class="card-header bg-soft-blue"><i class="bi bi-sliders me-2"></i>Manage complaint</div>
+        <div class="card-body">
+          <form method="post" action="{% url 'complaints:manage' complaint.reference %}" novalidate data-confirm="Save these changes to {{ complaint.reference }}? The citizen will be notified.">{% csrf_token %}
+            {% include "partials/form_errors.html" with form=manage_form %}
+            {% include "partials/form_field.html" with field=manage_form.department %}
+            {% include "partials/form_field.html" with field=manage_form.status %}
+            <div id="resolution-group">{% include "partials/form_field.html" with field=manage_form.resolution_details %}</div>
+            {% include "partials/form_field.html" with field=manage_form.remarks %}
+            <button class="btn btn-primary w-100" type="submit"><i class="bi bi-check2 me-1"></i>Save changes</button>
+          </form>
+          <p class="small text-muted mt-3 mb-0"><i class="bi bi-info-circle me-1"></i>Allowed next status: {% for s in complaint.allowed_next_statuses %}{{ s|status_label }}{% if not forloop.last %}, {% endif %}{% endfor %}.</p>
+        </div>
+      </div>
+      {% else %}
+      <div class="card"><div class="card-body small text-muted"><i class="bi bi-info-circle me-1"></i>You will receive a notification whenever this complaint is updated.</div></div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

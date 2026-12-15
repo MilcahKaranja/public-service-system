@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}My complaints{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-header d-flex flex-wrap justify-content-between align-items-end gap-3">
+    <div><h1>My complaints</h1><p class="lead">Search by reference, title or location and filter by category or status.</p></div>
+    <a class="btn btn-primary" href="{% url 'complaints:create' %}"><i class="bi bi-plus-circle me-1"></i>New complaint</a>
+  </div>
+  {% include "partials/filter_bar.html" %}
+  <div class="card">
+    <div class="card-header d-flex justify-content-between"><span>{{ result_count }} complaint{{ result_count|pluralize }}</span></div>
+    {% url 'complaints:create' as create_url %}
+    {% if request.GET %}
+      {% include "partials/complaint_table.html" %}
+    {% else %}
+      {% include "partials/complaint_table.html" with empty_title="No complaints yet" empty_text="When you submit a complaint it will appear here." empty_action_url=create_url empty_action_label="Submit a complaint" %}
+    {% endif %}
+    {% include "partials/pagination.html" %}
+  </div>
+</div>
+{% endblock %}

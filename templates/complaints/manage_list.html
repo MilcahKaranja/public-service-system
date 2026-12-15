@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}All complaints{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-header d-flex flex-wrap justify-content-between align-items-end gap-3">
+    <div><h1>All complaints</h1><p class="lead">Review, assign and resolve complaints submitted by citizens.</p></div>
+    <div class="btn-group" role="group" aria-label="Quick filters">
+      <a class="btn btn-sm btn-light {% if not request.GET %}active{% endif %}" href="{{ request.path }}">All</a>
+      <a class="btn btn-sm btn-light {% if request.GET.status == 'PENDING' %}active{% endif %}" href="?status=PENDING">Pending</a>
+      <a class="btn btn-sm btn-light {% if request.GET.status == 'IN_PROGRESS' %}active{% endif %}" href="?status=IN_PROGRESS">In progress</a>
+      <a class="btn btn-sm btn-light {% if request.GET.status == 'RESOLVED' %}active{% endif %}" href="?status=RESOLVED">Resolved</a>
+      <a class="btn btn-sm btn-light {% if request.GET.unassigned %}active{% endif %}" href="?unassigned=1">Unassigned</a>
+    </div>
+  </div>
+  {% include "partials/filter_bar.html" %}
+  <div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <span>{{ result_count }} complaint{{ result_count|pluralize }}{% if request.GET.unassigned %} <span class="badge bg-soft-red ms-1">open &amp; unassigned</span>{% endif %}</span>
+      <a class="btn btn-sm btn-light-soft" href="{% url 'reports:export' %}?format=csv&report=register"><i class="bi bi-download me-1"></i>Export CSV</a>
+    </div>
+    {% include "partials/complaint_table.html" with show_citizen=True %}
+    {% include "partials/pagination.html" %}
+  </div>
+</div>
+{% endblock %}

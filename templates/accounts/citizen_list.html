@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Registered citizens{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-header"><h1>Registered citizens</h1><p class="lead">{{ total_citizens }} citizen account{{ total_citizens|pluralize }} on the platform.</p></div>
+  <form method="get" class="filter-bar mb-3" role="search">
+    <div class="row g-2 align-items-end">
+      <div class="col-md-6"><label class="form-label small" for="cq">Search</label><input id="cq" class="form-control" name="q" value="{{ q }}" placeholder="Name, email or phone"></div>
+      <div class="col-md-3"><label class="form-label small" for="cs">Account status</label>
+        <select id="cs" class="form-select" name="status"><option value="">All</option><option value="active" {% if status == 'active' %}selected{% endif %}>Active</option><option value="inactive" {% if status == 'inactive' %}selected{% endif %}>Deactivated</option></select></div>
+      <div class="col-md-3 d-flex gap-2"><button class="btn btn-primary flex-fill" type="submit"><i class="bi bi-search me-1"></i>Search</button>{% if request.GET %}<a class="btn btn-light" href="{{ request.path }}">Clear</a>{% endif %}</div>
+    </div>
+  </form>
+  <div class="card">
+    {% if citizens %}
+    <div class="table-responsive">
+      <table class="table table-psr table-responsive-stack">
+        <thead><tr><th>Citizen</th><th>Phone</th><th>Registered</th><th>Complaints</th><th>Open</th><th>Status</th><th class="text-end">Action</th></tr></thead>
+        <tbody>
+        {% for c in citizens %}
+          <tr>
+            <td data-label="Citizen"><div class="d-flex align-items-center gap-2"><span class="avatar">{{ c.initials }}</span><div><a class="fw-semibold" href="{% url 'accounts:citizen_detail' c.pk %}">{{ c.full_name }}</a><div class="small text-muted">{{ c.email }}</div></div></div></td>
+            <td data-label="Phone">{{ c.phone_number|default:"—" }}</td>
+            <td data-label="Registered">{{ c.date_joined|date:"d M Y" }}</td>
+            <td data-label="Complaints">{{ c.total }}</td>
+            <td data-label="Open">{{ c.open }}</td>
+            <td data-label="Status">{% if c.is_active %}<span class="badge bg-soft-green">Active</span>{% else %}<span class="badge bg-soft-red">Deactivated</span>{% endif %}</td>
+            <td data-label="Action" class="text-end"><a class="btn btn-sm btn-light-soft" href="{% url 'accounts:citizen_detail' c.pk %}">View</a></td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% include "partials/pagination.html" %}
+    {% else %}
+    <div class="empty-state"><i class="bi bi-people"></i><h5 class="text-muted">No citizens found</h5><p class="mb-0">Try a different search.</p></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

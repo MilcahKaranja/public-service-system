@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-header d-flex flex-wrap justify-content-between align-items-end gap-2">
+    <div><h1>Notifications</h1><p class="lead">Updates about your complaints and account.</p></div>
+    {% if notifications %}
+    <form method="post" action="{% url 'core:notifications_read' %}">{% csrf_token %}
+      <button class="btn btn-light-soft" type="submit"><i class="bi bi-check2-all me-1"></i>Mark all as read</button>
+    </form>
+    {% endif %}
+  </div>
+  <div class="card">
+    {% if notifications %}
+    <ul class="list-group list-group-flush">
+      {% for n in notifications %}
+      <li class="list-group-item d-flex gap-3 py-3 {% if not n.is_read %}bg-soft-blue bg-opacity-25{% endif %}">
+        <div class="stat-icon {% if n.is_read %}bg-soft-navy{% else %}bg-soft-blue{% endif %}" style="width:40px;height:40px;flex-basis:40px;font-size:1rem"><i class="bi bi-bell"></i></div>
+        <div class="flex-fill">
+          <div class="{% if not n.is_read %}fw-semibold{% endif %}">{{ n.message }}</div>
+          <div class="small text-muted">{{ n.created_at|timesince }} ago{% if n.complaint %} · <a href="{{ n.complaint.get_absolute_url }}">{{ n.complaint.reference }}</a>{% endif %}</div>
+        </div>
+        {% if not n.is_read %}<span class="badge text-bg-primary align-self-start">New</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+    {% include "partials/pagination.html" %}
+    {% else %}
+    <div class="empty-state"><i class="bi bi-bell-slash"></i><h5 class="text-muted">No notifications yet</h5><p class="mb-0">You will be notified when your complaints are updated.</p></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ citizen.full_name }}{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-header">
+    <nav aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="{% url 'accounts:citizen_list' %}">Citizens</a></li><li class="breadcrumb-item active">{{ citizen.full_name }}</li></ol></nav>
+    <h1>{{ citizen.full_name }}</h1>
+  </div>
+  <div class="row g-4">
+    <div class="col-lg-4">
+      <div class="card"><div class="card-body">
+        <div class="d-flex align-items-center gap-3 mb-3"><span class="avatar avatar-lg">{{ citizen.initials }}</span><div><div class="fw-bold">{{ citizen.full_name }}</div><div class="small text-muted">{{ citizen.email }}</div></div></div>
+        <dl class="meta-list">
+          <dt>Phone</dt><dd>{{ citizen.phone_number|default:"—" }}</dd>
+          <dt>Registered</dt><dd>{{ citizen.date_joined|date:"d M Y, H:i" }}</dd>
+          <dt>Last login</dt><dd>{{ citizen.last_login|date:"d M Y, H:i"|default:"Never" }}</dd>
+          <dt>Account status</dt><dd>{% if citizen.is_active %}<span class="badge bg-soft-green">Active</span>{% else %}<span class="badge bg-soft-red">Deactivated</span>{% endif %}</dd>
+        </dl>
+        <form method="post" action="{% url 'accounts:citizen_toggle' citizen.pk %}" data-confirm="{% if citizen.is_active %}Deactivate this account? The citizen will no longer be able to log in.{% else %}Re-activate this account?{% endif %}" data-confirm-variant="{% if citizen.is_active %}btn-danger{% else %}btn-success{% endif %}">{% csrf_token %}
+          <button class="btn w-100 {% if citizen.is_active %}btn-outline-danger{% else %}btn-success{% endif %}" type="submit"><i class="bi {% if citizen.is_active %}bi-person-x{% else %}bi-person-check{% endif %} me-1"></i>{% if citizen.is_active %}Deactivate account{% else %}Activate account{% endif %}</button>
+        </form>
+      </div></div>
+      <div class="row g-2 mt-1">
+        <div class="col-6"><div class="card stat-card"><div><div class="stat-value">{{ summary.TOTAL }}</div><div class="stat-label">Total</div></div></div></div>
+        <div class="col-6"><div class="card stat-card"><div><div class="stat-value">{{ summary.RESOLVED }}</div><div class="stat-label">Resolved</div></div></div></div>
+      </div>
+    </div>
+    <div class="col-lg-8">
+      <div class="card"><div class="card-header">Complaints submitted</div>
+        {% include "partials/complaint_table.html" with empty_title="No complaints yet" empty_text="This citizen has not submitted any complaints." %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+# Runtime
+Django>=5.2,<5.3
+PyMySQL>=1.1  # MySQL/MariaDB driver for XAMPP
+
+# Testing
+pytest>=8.0
+pytest-django>=4.9
+
+# Optional: real-browser end-to-end tests (tests/test_browser.py).
+# Uses an installed Edge/Chrome; no browser download needed.
+playwright>=1.45

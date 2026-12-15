@@ -1,0 +1,15 @@
+<form method="get" class="filter-bar mb-3" role="search">
+  <div class="row g-2 align-items-end">
+    <div class="col-12 col-lg-3"><label class="form-label small" for="{{ filter_form.q.id_for_label }}">Search</label>{{ filter_form.q }}</div>
+    <div class="col-6 col-lg-2"><label class="form-label small" for="{{ filter_form.category.id_for_label }}">Category</label>{{ filter_form.category }}</div>
+    <div class="col-6 col-lg-2"><label class="form-label small" for="{{ filter_form.status.id_for_label }}">Status</label>{{ filter_form.status }}</div>
+    {% if filter_form.department %}<div class="col-12 col-lg-2"><label class="form-label small" for="{{ filter_form.department.id_for_label }}">Department</label>{{ filter_form.department }}</div>{% endif %}
+    <div class="col-6 col-lg"><label class="form-label small" for="{{ filter_form.date_from.id_for_label }}">From</label>{{ filter_form.date_from }}</div>
+    <div class="col-6 col-lg"><label class="form-label small" for="{{ filter_form.date_to.id_for_label }}">To</label>{{ filter_form.date_to }}</div>
+    <div class="col-12 col-lg-auto d-flex gap-2">
+      <button class="btn btn-primary flex-fill" type="submit"><i class="bi bi-funnel me-1"></i>Filter</button>
+      {% if request.GET %}<a class="btn btn-light flex-fill" href="{{ request.path }}">Clear</a>{% endif %}
+    </div>
+  </div>
+  {% for field in filter_form %}{% for e in field.errors %}<div class="text-danger small mt-2">{{ field.label }}: {{ e }}</div>{% endfor %}{% endfor %}
+</form>

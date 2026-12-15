@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Create an account{% endblock %}
+{% block content %}
+<div class="container auth-wrap">
+  <div class="card overflow-hidden" style="max-width:920px;width:100%">
+    <div class="row g-0">
+      {% include "accounts/_auth_side.html" with side_title="Join as a citizen" side_text="Create a free account to report public service problems in your area and follow them to resolution." %}
+      <div class="col-md-7 p-4 p-lg-5">
+        <h1 class="h3 mb-1">Create your account</h1>
+        <p class="text-muted mb-4">It takes less than a minute.</p>
+        <form method="post" novalidate>{% csrf_token %}
+          {% include "partials/form_errors.html" %}
+          {% include "partials/form_field.html" with field=form.full_name %}
+          <div class="row">
+            <div class="col-sm-7">{% include "partials/form_field.html" with field=form.email %}</div>
+            <div class="col-sm-5">{% include "partials/form_field.html" with field=form.phone_number %}</div>
+          </div>
+          <div class="row">
+            <div class="col-sm-6">{% include "partials/form_field.html" with field=form.password1 %}</div>
+            <div class="col-sm-6">{% include "partials/form_field.html" with field=form.password2 %}</div>
+          </div>
+          <div class="form-text mb-3"><i class="bi bi-info-circle"></i> Use at least 8 characters; avoid common or all-numeric passwords.</div>
+          <button class="btn btn-primary w-100" type="submit" data-loading-text="Creating account..."><i class="bi bi-person-plus me-1"></i>Create account</button>
+        </form>
+        <p class="text-center text-muted small mt-4 mb-0">Already registered? <a href="{% url 'accounts:login' %}">Log in</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

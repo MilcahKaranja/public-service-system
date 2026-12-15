@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load complaint_tags %}
+{% block title %}Administration dashboard{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-header d-flex flex-wrap justify-content-between align-items-end gap-3">
+    <div><h1>Administration dashboard</h1><p class="lead">Live overview of complaints across all departments.</p></div>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-light-soft" href="{% url 'reports:index' %}"><i class="bi bi-bar-chart-line me-1"></i>Reports</a>
+      <a class="btn btn-primary" href="{% url 'complaints:manage_list' %}?status=PENDING"><i class="bi bi-inboxes me-1"></i>Review pending</a>
+    </div>
+  </div>
+
+  {% include "complaints/_stat_cards.html" %}
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-4"><a class="card-link-hover" href="{% url 'complaints:manage_list' %}?unassigned=1"><div class="card stat-card"><div class="stat-icon bg-soft-red"><i class="bi bi-exclamation-diamond"></i></div><div><div class="stat-value">{{ unassigned }}</div><div class="stat-label">Open & unassigned</div></div><i class="bi bi-chevron-right ms-auto text-muted"></i></div></a></div>
+    <div class="col-md-4"><a class="card-link-hover" href="{% url 'accounts:citizen_list' %}"><div class="card stat-card"><div class="stat-icon bg-soft-blue"><i class="bi bi-people"></i></div><div><div class="stat-value">{{ citizen_count }}</div><div class="stat-label">Registered citizens</div></div><i class="bi bi-chevron-right ms-auto text-muted"></i></div></a></div>
+    <div class="col-md-4"><a class="card-link-hover" href="{% url 'departments:list' %}"><div class="card stat-card"><div class="stat-icon bg-soft-green"><i class="bi bi-building-check"></i></div><div><div class="stat-value">{{ department_count }}</div><div class="stat-label">Active departments</div></div><i class="bi bi-chevron-right ms-auto text-muted"></i></div></a></div>
+  </div>
+
+  <form method="get" action="{% url 'complaints:manage_list' %}" class="filter-bar mb-4" role="search">
+    <div class="row g-2 align-items-end">
+      <div class="col-12 col-lg-4"><label class="form-label small" for="{{ filter_form.q.id_for_label }}">Search all complaints</label>{{ filter_form.q }}</div>
+      <div class="col-6 col-lg-2"><label class="form-label small" for="{{ filter_form.category.id_for_label }}">Category</label>{{ filter_form.category }}</div>
+      <div class="col-6 col-lg-2"><label class="form-label small" for="{{ filter_form.status.id_for_label }}">Status</label>{{ filter_form.status }}</div>
+      <div class="col-12 col-lg-2"><label class="form-label small" for="{{ filter_form.department.id_for_label }}">Department</label>{{ filter_form.department }}</div>
+      <div class="col-12 col-lg-2"><button class="btn btn-primary w-100" type="submit"><i class="bi bi-search me-1"></i>Search</button></div>
+    </div>
+  </form>
+
+  <div class="row g-4 mb-4">
+    <div class="col-lg-4"><div class="card h-100"><div class="card-header">Status distribution</div><div class="card-body"><div class="chart-box"><canvas id="chartStatus" aria-label="Complaints by status chart" role="img"></canvas></div><div class="text-center small text-muted mt-2">Resolution rate <strong class="text-dark">{{ resolution_rate }}%</strong></div></div></div></div>
+    <div class="col-lg-8"><div class="card h-100"><div class="card-header">Complaints by category</div><div class="card-body"><div class="chart-box"><canvas id="chartCategory" aria-label="Complaints by category chart" role="img"></canvas></div></div></div></div>
+    <div class="col-lg-7"><div class="card h-100"><div class="card-header">Complaints received (last 6 months)</div><div class="card-body"><div class="chart-box"><canvas id="chartTrend" aria-label="Monthly complaints chart" role="img"></canvas></div></div></div></div>
+    <div class="col-lg-5"><div class="card h-100"><div class="card-header">Department workload</div><div class="card-body">
+      {% for d in by_department %}
+        <div class="mb-3">
+          <div class="d-flex justify-content-between small mb-1"><span class="fw-semibold">{{ d.name }}</span><span class="text-muted">{{ d.resolved }}/{{ d.total }} resolved</span></div>
+          <div class="dept-bar"><span style="width: {{ d.resolved|percent_of:d.total }}%"></span></div>
+        </div>
+      {% empty %}<div class="empty-state py-4"><i class="bi bi-building"></i>No complaints yet.</div>{% endfor %}
+    </div></div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center"><span><i class="bi bi-clock-history me-2"></i>Recent complaints</span><a class="small" href="{% url 'complaints:manage_list' %}">View all</a></div>
+    {% include "partials/complaint_table.html" with complaints=recent show_citizen=True empty_title="No complaints yet" empty_text="New complaints submitted by citizens will appear here." %}
+  </div>
+</div>
+{{ chart_data|json_script:"chart-data" }}
+{% endblock %}
+{% block chart_js %}{% include "partials/charts_js.html" %}{% endblock %}

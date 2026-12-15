@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-header d-flex flex-wrap justify-content-between align-items-end gap-3">
+    <div><h1>Reports</h1><p class="lead">Complaint statistics for <strong>{{ period.label }}</strong>. All figures come directly from the database.</p></div>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-light-soft" href="{% url 'reports:print' %}?{{ querystring }}" target="_blank" rel="noopener"><i class="bi bi-printer me-1"></i>Print view</a>
+      <a class="btn btn-primary" href="{% url 'reports:export' %}?format=csv&report=all&{{ querystring }}"><i class="bi bi-filetype-csv me-1"></i>Export all (CSV)</a>
+    </div>
+  </div>
+
+  <form method="get" class="filter-bar mb-4">
+    <div class="row g-2 align-items-end">
+      <div class="col-6 col-md-3">{% include "partials/form_field.html" with field=form.start %}</div>
+      <div class="col-6 col-md-3">{% include "partials/form_field.html" with field=form.end %}</div>
+      <div class="col-md-6 d-flex gap-2 mb-3">
+        <button class="btn btn-primary" type="submit"><i class="bi bi-calendar-range me-1"></i>Apply period</button>
+        {% if request.GET %}<a class="btn btn-light" href="{{ request.path }}">All time</a>{% endif %}
+      </div>
+    </div>
+  </form>
+
+  {% with stats=counts %}{% include "complaints/_stat_cards.html" %}{% endwith %}
+
+  <div class="row g-4 mb-4">
+    <div class="col-lg-4"><div class="card h-100"><div class="card-header">By status</div><div class="card-body"><div class="chart-box"><canvas id="chartStatus" role="img" aria-label="Status chart"></canvas></div><div class="text-center small text-muted mt-2">Resolution rate <strong class="text-dark">{{ resolution_rate }}%</strong></div></div></div></div>
+    <div class="col-lg-4"><div class="card h-100"><div class="card-header">By category</div><div class="card-body"><div class="chart-box"><canvas id="chartCategory" role="img" aria-label="Category chart"></canvas></div></div></div></div>
+    <div class="col-lg-4"><div class="card h-100"><div class="card-header">By department</div><div class="card-body"><div class="chart-box"><canvas id="chartDepartment" role="img" aria-label="Department chart"></canvas></div></div></div></div>
+  </div>
+
+  {% for report in reports %}
+  <div class="card mb-4" id="report-{{ report.key }}">
+    <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <div>{{ report.title }}<div class="small text-muted fw-normal">{{ report.description }}</div></div>
+      <a class="btn btn-sm btn-light-soft" href="{% url 'reports:export' %}?format=csv&report={{ report.key }}&{{ querystring }}"><i class="bi bi-download me-1"></i>CSV</a>
+    </div>
+    {% include "reports/_report_table.html" %}
+  </div>
+  {% endfor %}
+  <p class="small text-muted"><i class="bi bi-info-circle me-1"></i>The full complaint register is included in the print view and in the "Export all" CSV.</p>
+</div>
+{{ chart_data|json_script:"chart-data" }}
+{% endblock %}
+{% block chart_js %}{% include "partials/charts_js.html" %}{% endblock %}

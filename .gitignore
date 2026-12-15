@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+db.sqlite3
+staticfiles/
+media/
+.pytest_cache/
+
+# Local settings and machine-specific files (never commit)
+.env
+.vscode/
+*.log
+
+# Superseded or backup files
+docs/CitizenConnect_Presentation.pptx
+migration/data_original_backup.json
